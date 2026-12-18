@@ -1,0 +1,31 @@
+//project 1 , guessing numbers
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    int random, guess;
+    int attempts = 0;
+
+    srand(time(NULL));
+    random = (rand() % 100) + 1;
+
+    printf("WELCOME TO GUESSING GAME!!!!\n");
+
+    do {
+        printf("Enter your guess (1-100): ");
+        scanf("%d", &guess);
+        attempts++;
+
+        if (guess == random) {
+            printf("YAY!! THE NUMBER IS %d\n", random);
+            printf("You guessed it in %d attempts!\n", attempts);
+        } else if (guess < random) {
+            printf("Guess larger!!\n");
+        } else {
+            printf("Guess smaller!!\n");
+        }
+    } while (guess != random);
+
+    return 0;
+}
